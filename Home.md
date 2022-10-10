@@ -13,7 +13,7 @@ the translated callstack.
 - The callstack struct can also be placed anywhere and filled using the functions [`callstack_create()`]()
 and [`callstack_createWithBacktrace()`]().
 
-Example:
+**Example**:
 ```C
 #include <callstack.h>
 
