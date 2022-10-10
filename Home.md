@@ -7,12 +7,12 @@ by the dynamic linker are used.
 Additionally, the name demangler for C++ names can be enabled.
 
 ## How to use
-- Using the function [`callstack_new()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h.md#struct-callstack-callstack_new)
+- Using the function [`callstack_new()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack-callstack_new)
 a callstack can be generated.
-- The getter functions [`callstack_toArray()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h.md#char-callstack_toArraystruct-callstack) and [`callstack_toString()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h.md#char-callstack_toStringstruct-callstack)
+- The getter functions [`callstack_toArray()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#char-callstack_toArraystruct-callstack) and [`callstack_toString()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#char-callstack_toStringstruct-callstack)
 provide simple access to the translated callstack.
-- The callstack struct can also be placed anywhere and filled using the functions [`callstack_create()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h.md#void-callstack_createstruct-callstack)
-and [`callstack_createWithBacktrace()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h.md#void-callstack_createWithBacktracestruct-callstack).
+- The callstack struct can also be placed anywhere and filled using the functions [`callstack_create()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#void-callstack_createstruct-callstack)
+and [`callstack_createWithBacktrace()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#void-callstack_createWithBacktracestruct-callstack).
 
 **Example**:
 ```C
