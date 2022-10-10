@@ -10,5 +10,5 @@ either version 3 of the License, or (at your option) any later version.
 You should have received a copy of the GNU General Public License along with
 this wiki, see the file [[LICENSE]].  If not, see <https://www.gnu.org/licenses/>.
 
-[LeakSanitizer]: https://www.github.com/mhahnFr/CallstackLibrary
+[CallstackLibrary]: https://www.github.com/mhahnFr/CallstackLibrary
 
