@@ -14,8 +14,10 @@ needs to be destructed using the function [`callstack_delete()`](#void-callstack
 
 ### `void callstack_emplaceWithBacktrace(struct callstack *, void *[], size_t)`
 Constructs the given callstack object. Copies the given callstack into the given object. If the trace
-is longer than [`CALLSTACK_BACKTRACE_SIZE`](), only the first addresses are copied. The callstack object
-needs to be destructed using the function [`callstack_delete()`](#void-callstack_destroystruct-callstack) after use.
+is longer than
+[`CALLSTACK_BACKTRACE_SIZE`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack_defs.h.md#CALLSTACK_BACKTRACE_SIZE),
+only the first addresses are copied. The callstack object needs to be destructed using the function
+[`callstack_delete()`](#void-callstack_destroystruct-callstack) after use.
 
 ### `char ** callstack_toArray(struct callstack *)`
 Creates an array of strings out of the backtrace and returns it. The backtrace is only constructed
@@ -30,7 +32,9 @@ separate the lines. The string is allocated and needs to be `free`d. Returns `NU
 Returns the number of frames stored in the given callstack.
 
 ### `enum callstack_type callstack_getType(struct callstack *)`
-Returns the type of the given callstack. See [callstack_type.h]() for more information about the possible values.
+Returns the type of the given callstack. See
+[callstack_type.h](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack_type.h.md)
+for more information about the possible values.
 
 ### `bool callstack_isTranslated(struct callstack *)`
 Returns whether the given callstack is already translated.
