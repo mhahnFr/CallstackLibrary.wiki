@@ -10,15 +10,14 @@ Additionally, the name demangler for C++ names can be enabled.
 - Using the function [`callstack_new()`]() a callstack can be generated.
 - The getter functions [`callstack_toArray()`]() and [`callstack_toString()`]() provide simple access to
 the translated callstack.
-- The callstack struct can also be placed anywhere and filled using the function [`callstack_create()`]() and
-[`callstack_createWithBacktrace()`]().
+- The callstack struct can also be placed anywhere and filled using the functions [`callstack_create()`]()
+and [`callstack_createWithBacktrace()`]().
 
 Example:
 ```C
 #include <callstack.h>
 
 #include <stdio.h>
-#include <stdlib.h>
 
 int main() {
     struct callstack * callstack = callstack_new();
