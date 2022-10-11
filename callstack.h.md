@@ -21,7 +21,7 @@ only the first addresses are copied. The callstack object needs to be destructed
 
 ### `char ** callstack_toArray(struct callstack *)`
 Creates an array of strings out of the backtrace and returns it. The backtrace is only constructed
-if it has ot already been created. Returns `NULL` if an error happens.  
+if it has not already been created. Returns `NULL` if an error happens.  
 _The returned string array must not be freed._
 
 ### `const char * callstack_toString(struct callstack *, char)`
