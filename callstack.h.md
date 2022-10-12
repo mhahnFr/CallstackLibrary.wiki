@@ -19,6 +19,9 @@ is longer than
 only the first addresses are copied. The callstack object needs to be destructed using the function
 [`callstack_destroy(struct callstack *)`](#void-callstack_destroystruct-callstack) after use.
 
+### `void callstack_copy(struct callstack *, const struct callstack *)`
+Copies the given callstack. The given callstack is destroyed before the contents of the other one copied.
+
 ### `char ** callstack_toArray(struct callstack *)`
 Creates an array of strings out of the backtrace and returns it. The backtrace is only constructed
 if it has not already been created. Returns `NULL` if an error happens.  
