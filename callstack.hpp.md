@@ -19,7 +19,7 @@ A private variable containing the underlying `struct callstack`.
 ## Constructors
 
 ### `callstack::callstack(bool emplace = true)`
-The default constructor. Creates a new backtrace unless `emplace` is set to `true` (as it is by default).
+The default constructor. Creates a new backtrace unless `emplace` is set to `false`.
 In either case, the underlying `struct callstack` is properly initialized.
 
 ### `callstack::callstack(void ** trace, size_t length)`
