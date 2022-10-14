@@ -6,6 +6,8 @@ It will use the debug symbols of the application, in case they are not available
 by the dynamic linker are used.  
 Additionally, the name demangler for C++ names can be enabled.
 
+There is also a wrapper class for easy use with C++ code.
+
 ## How to use
 - Using the function [`callstack_new()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack--callstack_newvoid)
 a callstack can be generated.
@@ -14,21 +16,43 @@ provide simple access to the translated callstack.
 - The callstack struct can also be placed anywhere and filled using the functions [`callstack_emplace()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#void-callstack_emplacestruct-callstack-)
 and [`callstack_emplaceWithBacktrace()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#void-callstack_emplaceWithBacktracestruct-callstack--void--size_t).
 
-**Example**:
-```C
-#include <callstack.h>
+> **Example**:
+> ```C
+> #include <callstack.h>
+> 
+> #include <stdio.h>
+> 
+> int main() {
+>     struct callstack * callstack = callstack_new();
+>     char ** frames = callstack_toArray(callstack);
+>     
+>     printf("The current callstack:\n");
+>     for (size_t i = 0; i < callstack_getFrameCount(callstack); ++i) {
+>         printf("In: %s\n", frames[i]);
+>     }
+>     
+>     callstack_delete(callstack);
+> }
+> ```
 
-#include <stdio.h>
+### C++ support
+Using the wrapper class, the integration into C++ is simplified.  
+To use it, you need to do nothing - it is automatically included if you compile your code with a C++ compiler.
 
-int main() {
-    struct callstack * callstack = callstack_new();
-    char ** frames = callstack_toArray(callstack);
-    
-    printf("The current callstack:\n");
-    for (size_t i = 0; i < callstack_getFrameCount(); ++i) {
-        printf("In: %s\n", frames[i]);
-    }
-    
-    callstack_delete(callstack);
-}
-```
+_The move semantic is also supported by the wrapper!_
+
+> **Example**:
+> ```C++
+> #include <callstack.h>
+> 
+> #include <iostream>
+> 
+> int main() {
+>     cs::callstack callstack;
+>     char ** frames = callstack_toArray(callstack);
+>     
+>     std::cout << "The current callstack:" << std::endl;
+>     for (size_t i = 0; i < callstack_getFrameCount(callstack); ++i) {
+>         std::cout << "In: " << frames[i] << std::endl;
+>     }
+> }
