@@ -39,6 +39,8 @@ and [`callstack_emplaceWithBacktrace()`](https://www.github.com/mhahnFr/Callstac
 Using the wrapper class, the integration into C++ is simplified.  
 To use it, you need to do nothing - it is automatically included if you compile your code with a C++ compiler.
 
+However, the C++ name demangler needs to be enabled independendly, see below.
+
 _The move semantic is also supported by the wrapper!_
 
 > **Example**:
@@ -56,3 +58,11 @@ _The move semantic is also supported by the wrapper!_
 >         std::cout << "In: " << frames[i] << std::endl;
 >     }
 > }
+> ```
+
+### C++ name demangler
+The name demangler is disabled by default. You can enable it in the [Makefile](https://www.github.com/mhahnFr/CallstackLibrary/blob/main/Makefile#L20):
+set the variable `CXX_DEMANGLER` to `true`.
+
+In order to link statically with the name demangler being enabled, you need to link your program with the
+C++ standard library of your compiler (this is usually already the case when linking C++ code). 
