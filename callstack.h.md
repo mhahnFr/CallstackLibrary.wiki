@@ -1,5 +1,8 @@
 In this header the general access to the library can be found.
 
+The wrapper class declared in [`callstack.hpp`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp)
+is automatically included by this header when compiled using a C++ compiler.
+
 ### `struct callstack`
 The structure of a callstack. It consists of the translation type and status, the backtrace and the
 translated callstack.
