@@ -10,9 +10,14 @@ The namespace used to separate the wrapper class from the `struct callstack`, de
 The actual wrapper class, consisting of all necessary operators and constructors for
 seemlessly integration into C++ code.
 
+## Typedefs
+
+### `typedef ::callstack struct_callstack`
+A `typedef` to improve the readability of the code.
+
 ## Variables
 
-### `::callstack self`
+### `struct_callstack self`
 A private variable containing the underlying `struct callstack`.
 > **Note**: The `struct` is part of this class.
 
@@ -28,7 +33,7 @@ Constructs the underlying `struct callstack` using the given trace.
 ### `callstack::callstack(const callstack & other)`
 Trivial copy constructor.
 
-### `explicit callstack::callstack(const ::callstack * other)`
+### `explicit callstack::callstack(const struct_callstack * other)`
 Constructs a callstack object using the given `struct callstack`.
 
 ### `callstack::callstack(callstack && other)`
@@ -47,8 +52,8 @@ Trivial copy assignation operator.
 ### `callstack & operator=(callstack && other)`
 Trivial move assignation operator. Only available when compiled using a compiler supporting C++11 or newer.
 
-### `operator ::callstack * ()`
+### `operator struct_callstack * ()`
 Implicit casting operator. Returns a pointer to the underlying `struct callstack`.
 
-### `operator const ::callstack * () const`
+### `operator const struct_callstack * () const`
 Implicit casting operator. Returns a pointer to the underlying `struct callstack`.
