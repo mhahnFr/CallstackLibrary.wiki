@@ -25,10 +25,14 @@ A private variable containing the underlying `struct callstack`.
 
 ### `callstack::callstack(bool emplace = true)`
 The default constructor. Creates a new backtrace unless `emplace` is set to `false`.
-In either case, the underlying `struct callstack` is properly initialized.
+In either case, the underlying `struct callstack` is properly initialized.  
+Throws a `runtime_error` or a `system_error` if compiled using C++11 or newer
+if the backtrace could not be created.
 
-### `callstack::callstack(void ** trace, size_t length)`
-Constructs the underlying `struct callstack` using the given trace.
+### `callstack::callstack(void ** trace, int length)`
+Constructs the underlying `struct callstack` using the given trace.  
+Throws a `runtime_error` or a `system_error` if compiled using C++11 or newer
+if the length of the trace is smaller than zero.
 
 ### `callstack::callstack(const callstack & other)`
 Trivial copy constructor.
@@ -57,3 +61,9 @@ Implicit casting operator. Returns a pointer to the underlying `struct callstack
 
 ### `operator const struct_callstack * () const`
 Implicit casting operator. Returns a pointer to the underlying `struct callstack`.
+
+## Methods
+
+### `void error()`
+Prvate helper function used to throw either a `system_error` if compiled using C++11
+or newer or to throw a `runtime_error` otherwise.
