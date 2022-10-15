@@ -29,6 +29,12 @@ In either case, the underlying `struct callstack` is properly initialized.
 Throws a `runtime_error` or a `system_error` if compiled using C++11 or newer
 if the backtrace could not be created.
 
+### `callstack::callstack(void * address)`
+Initializes the underlying `struct callstack` creating a backtrace of the calling function,
+ignoring all frmes after the given address.  
+Throws a `runtime_error` or a `system_error` if compiled using C++11 or newer
+if the backtrace could not be created.
+
 ### `callstack::callstack(void ** trace, int length)`
 Constructs the underlying `struct callstack` using the given trace.  
 Throws a `runtime_error` or a `system_error` if compiled using C++11 or newer
