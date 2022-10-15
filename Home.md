@@ -50,7 +50,7 @@ _The move semantic is also supported by the wrapper!_
 > #include <iostream>
 > 
 > int main() {
->     cs::callstack callstack;
+>     lcs::callstack callstack;
 >     char ** frames = callstack_toArray(callstack);
 >     
 >     std::cout << "The current callstack:" << std::endl;

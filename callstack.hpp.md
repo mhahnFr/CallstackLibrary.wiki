@@ -2,7 +2,7 @@ In this header the wrapper class for the C++ support can be found.
 Its _not_ necessary to include this header on its own, this is automatically done by
 [`callstack.h`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h).
 
-### `namespace cs`
+### `namespace lcs`
 The namespace used to separate the wrapper class from the `struct callstack`, declared in
 [`callstack.h`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack).
 
