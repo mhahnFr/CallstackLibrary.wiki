@@ -39,9 +39,9 @@ and [`callstack_emplaceWithBacktrace()`](https://www.github.com/mhahnFr/Callstac
 Using the wrapper class, the integration into C++ is simplified.  
 To use it, you need to do nothing - it is automatically included if you compile your code with a C++ compiler.
 
-However, the C++ name demangler needs to be enabled independendly, see below.
-
 _The move semantic is also supported by the wrapper!_
+
+However, the C++ name demangler needs to be enabled independendly, see below.
 
 > **Example**:
 > ```C++
