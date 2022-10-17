@@ -50,7 +50,7 @@ However, the C++ name demangler needs to be enabled independendly, see below.
 > #include <iostream>
 > 
 > int main() {
->     cs::callstack callstack;
+>     lcs::callstack callstack;
 >     char ** frames = callstack_toArray(callstack);
 >     
 >     std::cout << "The current callstack:" << std::endl;

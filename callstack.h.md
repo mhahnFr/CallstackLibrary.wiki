@@ -10,17 +10,31 @@ translated callstack.
 ### `struct callstack * callstack_new(void)`
 Creates a callstack of the calling function. The backtrace of the calling function is created.
 The `struct` is allocated and needs to be freed using the function [`callstack_delete(struct callstack *)`](#void-callstack_deletestruct-callstack).
+In case of an error, `NULL` is returned.
 
-### `void callstack_emplace(struct callstack *)`
+### `struct callstack * callstack_newWithAddress(void *)`
+Creates a callstack of the calling function, ignoring all frames after the given stack address.
+The `struct` is allocated and needs to be freed using the function [`callstack_delete(struct callstack *)`](#void-callstack_deletestruct-callstack).
+In case of an error, `NULL` is returned.
+
+### `bool callstack_emplace(struct callstack *)`
 Constructs the given callstack object. Stores the backtrace of the calling function. The callstack object
-needs to be destructed using the function [`callstack_destroy(struct callstack *)`](#void-callstack_destroystruct-callstack) after use.
+needs to be destructed using the function [`callstack_destroy(struct callstack *)`](#void-callstack_destroystruct-callstack) after use.  
+Returns `false` if an error occured during the initialization of the given callstack object.
 
-### `void callstack_emplaceWithBacktrace(struct callstack *, void *[], size_t)`
+### `bool callstack_emplaceWithAddress(struct callstack *, void *)`
+Constructs the given callstack object. Stores the backtrace of the calling function, ignoring
+all frames after the given stack address. The callstack object needs to be destructed using the function
+[`callstack_destroy(struct callstack *)`](#void-callstack_destroystruct-callstack) upon successfull
+construction and use.
+
+### `bool callstack_emplaceWithBacktrace(struct callstack *, void *[], int)`
 Constructs the given callstack object. Copies the given callstack into the given object. If the trace
 is longer than
 [`CALLSTACK_BACKTRACE_SIZE`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack_defs.h#CALLSTACK_BACKTRACE_SIZE),
 only the first addresses are copied. The callstack object needs to be destructed using the function
-[`callstack_destroy(struct callstack *)`](#void-callstack_destroystruct-callstack) after use.
+[`callstack_destroy(struct callstack *)`](#void-callstack_destroystruct-callstack) after use.  
+Returns `false` if the given trace length is smaller than zero.
 
 ### `void callstack_copy(struct callstack *, const struct callstack *)`
 Copies the given callstack. The given callstack is destroyed before the contents of the other one copied.
