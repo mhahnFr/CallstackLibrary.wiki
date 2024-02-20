@@ -61,6 +61,8 @@ Destructs the given callstack frame object.
 ### `void callstack_frame_delete(`[`struct callstack_frame*`][7] `self)`
 Destructs and de-allocates the given callstack frame object.
 
+[1]: https://github.com/mhahnFr/CallstackLibrary/wiki/Additional-headers.md#optional_dl_infoh
 [2]: #char-binaryfile
 [4]: #char-sourcefile
+[6]: https://github.com/mhahnFr/CallstackLibrary/wiki/Additional-headers.md#optional_ulongh
 [7]: #struct-callstack_frame

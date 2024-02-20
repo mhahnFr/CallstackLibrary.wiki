@@ -77,10 +77,11 @@ Destroys the contents of the given callstack object.
 ### `void` `callstack_delete(`[`struct callstack *`][6]`)`
 Destroys and deallocates the given callstack object.
 
-[1]: https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp
+[1]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp
 [2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_type.h#enum-callstack_type
-[4]: https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack_defs.h#CALLSTACK_BACKTRACE_SIZE
-[5]: #void-callstack_deletestruct-callstack
+[3]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_frame.h.md#struct-callstack_frame
+[4]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_defs.h#CALLSTACK_BACKTRACE_SIZE
+[5]: #void-callstack_deletestruct-callstack-6
 [6]: #struct-callstack
-[7]: #void-callstack_destroystruct-callstack
-[8]: https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack_type.h
+[7]: #void-callstack_destroystruct-callstack-6
+[8]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_type.h
