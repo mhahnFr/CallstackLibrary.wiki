@@ -1,16 +1,13 @@
-In this header, the types and the states of the callstacks are defined.
+This header defines the statuses of the callstack objects.
 
-### `enum callstack_type`
-The enumeration containing all possible states of the callstack objects.
+## `enum callstack_type`
+This enumeration contains all possible statuses of the callstack objects.
 
-### `DYNAMIC_LINKER`
-Indicates that the callstack has beengenerated using the dynamic linker informations.
-
-### `DEBUG_SYMBOLS`
-Indicates that the callstack has been generated using the debug symbols.
+### `TRANSLATED`
+Indicates that the callstack object has been translated to be available in human-readable form.
 
 ### `FAILED`
-Indicates that an error happened during the translation of the backtrace.
+Indicates that an error happened during the translation of the callstack object.
 
 ### `NONE`
-Indicates that the callstack is not translated in a human readable form.
+Indicates that the callstack is not translated into a human-readable form.
