@@ -1,34 +1,37 @@
-Here you can find all informations about the CallstackLibrary as well as the documentation of the source code.
+Here you can find all information about the [CallstackLibrary][1] as well as the documentation of the source code.
 
 ## The features
-This library can translate backtraces obtained by the function `backtrace` into a human readable format.
-It will use the debug symbols of the application, in case they are not available, the informations obtained
-by the dynamic linker are used.  
-Additionally, the name demangler for C++ names can be enabled.
+This library can translate backtraces obtained by the function `backtrace` into a human-readable format.
+It will use the debug symbols of the application, in case they are not available, the information obtained
+by the dynamic linker is used.  
+Additional **C++** functionality and optimizations can be enabled while compiling the library.
 
-There is also a wrapper class for easy use with C++ code.
+There is also a [wrapper class][7] for simplified usage of this library in C++ code.
+
+Additionally, there is an [exception class capable of printing its construction stacktrace][6].
 
 ## How to use
-- Using the function [`callstack_new()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack--callstack_newvoid)
-a callstack can be generated.
-- The getter functions [`callstack_toArray()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#char--callstack_toArraystruct-callstack-) and [`callstack_toString()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#const-char--callstack_toStringstruct-callstack--char)
-provide simple access to the translated callstack.
-- The callstack struct can also be placed anywhere and filled using the functions [`callstack_emplace()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#void-callstack_emplacestruct-callstack-)
-and [`callstack_emplaceWithBacktrace()`](https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#void-callstack_emplaceWithBacktracestruct-callstack--void--size_t).
+- Using the function [`callstack_new()`][2] a callstack can be generated.
+- The getter functions [`callstack_toArray()`][3] provides simple access to the translated callstack.
+- The callstack structure can also be placed anywhere and filled using the functions [`callstack_emplace()`][4] and
+[`callstack_emplaceWithBacktrace()`][5].
 
 > **Example**:
 > ```C
+> #include <stdio.h> // For printf(...)
+> 
 > #include <callstack.h>
 > 
-> #include <stdio.h>
-> 
 > int main() {
->     struct callstack * callstack = callstack_new();
->     char ** frames = callstack_toArray(callstack);
+>     struct callstack* callstack = callstack_new();
+>     struct callstack_frame* frames = callstack_toArray(callstack);
 >     
 >     printf("The current callstack:\n");
 >     for (size_t i = 0; i < callstack_getFrameCount(callstack); ++i) {
->         printf("In: %s\n", frames[i]);
+>         printf("In: (%s) %s (%s:%ld)\n", callstack_frame_getShortestName(&frames[i]), 
+>                                          frames[i].function,
+>                                          callstack_getShortestSourceFileName(&frames[i]),
+>                                          frames[i].sourceLine);
 >     }
 >     
 >     callstack_delete(callstack);
@@ -36,33 +39,61 @@ and [`callstack_emplaceWithBacktrace()`](https://www.github.com/mhahnFr/Callstac
 > ```
 
 ### C++ support
-Using the wrapper class, the integration into C++ is simplified.  
+With the [C++ wrapper class][7] the lifecycle management of callstack objects is simplified.  
 To use it, you need to do nothing - it is automatically included if you compile your code with a C++ compiler.
 
-_The move semantic is also supported by the wrapper!_
+The move semantic is also supported by the wrapper if compiled using a compiler supporting C++11.
 
-However, the C++ name demangler needs to be enabled independendly, see below.
+In order to get demangled C++ function names, the library needs to be compiled with the **C++** exclusive functions
+enabled, [see below][8].
 
 > **Example**:
 > ```C++
-> #include <callstack.h>
-> 
 > #include <iostream>
+> 
+> #include <callstack.h>
 > 
 > int main() {
 >     lcs::callstack callstack;
->     char ** frames = callstack_toArray(callstack);
+>     callstack_frame* frames = callstack_toArray(callstack);
 >     
 >     std::cout << "The current callstack:" << std::endl;
 >     for (size_t i = 0; i < callstack_getFrameCount(callstack); ++i) {
->         std::cout << "In: " << frames[i] << std::endl;
+>         std::cout << "In: (" << callstack_frame_getShortestName(&frames[i])
+>                   << ") "    << frames[i].function
+>                   << " ("    << callstack_frame_getShortestSourceFileName(&frames[i])
+>                   << ":"     << frames[i].sourceLine
+>                   << ")"     << std::endl;
 >     }
 > }
 > ```
 
-### C++ name demangler
-The name demangler is disabled by default. You can enable it in the [Makefile](https://www.github.com/mhahnFr/CallstackLibrary/blob/main/Makefile#L20):
-set the variable `CXX_DEMANGLER` to `true`.
+### Enabling additional C++ exclusive functions
+The C++ name demangler and a few other optional functions are disabled by default. To enable them while compiling the
+library, pass `CXX_FUNCTIONS=true` to `make`:
+```shell
+make CXX_FUNCTIONS=true
+```
 
-In order to link statically with the name demangler being enabled, you need to link your program with the
-C++ standard library of your compiler (this is usually already the case when linking C++ code). 
+The C++ optimizations can be enabled by passing `CXX_OPTIMIZED=true` the same way:
+```shell
+make CXX_OPTIMIZED=true
+```
+
+The two flags can be combined:
+```shell
+make CXX_FUNCTIONS=true CXX_OPTIMIZED=true
+```
+
+When linking statically against the [CallstackLibrary][1] with C++ functions and / or optimizations enabled the application
+additionally needs to be linked against the C++ standard library of your compiler (this is usually already the case when
+linking C++ code).
+
+[1]: https://github.com/mhahnFr/CallstackLibrary
+[2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack-6-callstack_newvoid
+[3]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack_frame-3-callstack_toarraystruct-callstack-6
+[4]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#bool-callstack_emplacestruct-callstack-6
+[5]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#bool-callstack_emplacewithbacktracestruct-callstack-6-void--int
+[6]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_exception.hpp
+[7]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp#class-callstack
+[8]: #enabling-additional-c-exclusive-functions
