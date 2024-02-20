@@ -72,6 +72,6 @@ Private helper function used to throw either a `system_error` if compiled using 
 or newer or to throw a `runtime_error` otherwise.
 
 [1]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack
-[2]: https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.h
+[2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h
 [3]: #typedef-callstack1-struct_callstack
 [4]: #class-callstack

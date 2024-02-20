@@ -79,7 +79,7 @@ Destroys and deallocates the given callstack object.
 
 [1]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp
 [2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_type.h#enum-callstack_type
-[3]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_frame.h.md#struct-callstack_frame
+[3]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_frame.h#struct-callstack_frame
 [4]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_defs.h#CALLSTACK_BACKTRACE_SIZE
 [5]: #void-callstack_deletestruct-callstack-6
 [6]: #struct-callstack
