@@ -70,6 +70,80 @@ enabled, [see below][8].
 > }
 > ```
 
+### Callstack exceptions
+With the [callstack exception][6] an exception capable of creating and printing its construction stacktrace is available.
+
+It can be thrown directly:
+```C++
+// main.cpp
+
+#include <iostream>
+
+#include <callstack_exception.hpp>
+
+void bar() {
+    throw lcs::exception("Callstack exception with a message");
+}
+
+void foo() { bar(); }
+
+int main() {
+    try {
+        foo();
+    } catch (std::exception& e) {
+        std::cerr << e.what() << std::endl;
+    }
+}
+```
+Compiled and linked on macOS using `cc -g main.cpp -I<path/to/library>/include -L<path/to/library> -lcallstack` and after
+[enabling **C++** functions][8] of the library creates the following output:
+```
+lcs::exception: "Callstack exception with a message", stacktrace:
+At: (z.out) lcs::exception::exception(char const*, bool) (include/callstack_exception.hpp:123)
+in: (z.out) bar() (main.cxx:8)
+in: (z.out) foo() (main.cxx:11)
+in: (z.out) main (main.cxx:15)
+in: (/usr/lib/dyld) start + 1903
+```
+
+#### Extending the callstack exception
+The callstack exception can easily serve as base class for other exceptions:
+
+```C++
+// main.cpp
+
+#include <iostream>
+
+#include <callstack_exception.hpp>
+
+class CustomStacktraceException: public lcs::exception {};
+
+void foo() {
+    throw CustomStacktraceException();
+}
+
+void bar() { foo(); }
+
+int main() {
+    try {
+        bar();
+    } catch (std::exception& e) {
+        std::cerr << e.what() << std::endl;
+    }
+}
+```
+Compiled and linked on macOS using `c++ -g main.cpp -I<path/to/library>/include -L<path/to/library> -lcallstack` and after
+[enabling **C++** functions][8] of the library creates the following output:
+```
+CustomStacktraceException, stacktrace:
+At: (a.out) CustomStacktraceException::CustomStacktraceException() (main.cpp:7)
+in: (a.out) CustomStacktraceException::CustomStacktraceException() (main.cpp:7)
+in: (a.out) foo() (main.cpp:10)
+in: (a.out) bar() (main.cpp:13)
+in: (a.out) main (main.cpp:17)
+in: (/usr/lib/dyld) start + 1903
+```
+
 ### Enabling additional C++ exclusive functions
 The C++ name demangler and a few other optional functions are disabled by default. To enable them while compiling the
 library, pass `CXX_FUNCTIONS=true` to `make`:
