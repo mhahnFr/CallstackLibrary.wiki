@@ -23,7 +23,7 @@ Additionally, there is an [exception class capable of printing its construction 
 > 
 > #include <callstack.h>
 > 
-> int main() {
+> int main(void) {
 >     struct callstack* callstack = callstack_new();
 >     struct callstack_frame* frames = callstack_toArray(callstack);
 >     
