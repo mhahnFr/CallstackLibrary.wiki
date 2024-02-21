@@ -18,7 +18,8 @@ A `typedef` to improve the readability of the code.
 
 #### [`struct_callstack`][3] `self`
 A private variable containing the underlying [`struct callstack`][1].
-> **Note**: The underlying callstack object is managed by this class.
+> [!NOTE]
+> The underlying callstack object is managed by this class.
 
 ### Constructors
 
