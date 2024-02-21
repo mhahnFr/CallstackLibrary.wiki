@@ -107,7 +107,7 @@ in: (/usr/lib/dyld) start + 1903
 ```
 
 #### Extending the callstack exception
-The callstack exception can easily serve as base class for other exceptions:
+The [callstack exception][6] can easily serve as base class for other exceptions:
 
 ```C++
 // main.cpp
