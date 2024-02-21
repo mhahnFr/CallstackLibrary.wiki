@@ -84,7 +84,7 @@ The callstack where this exception object was constructed.
 The message buffer.
 
 [1]: https://github.com/mhahnFr/CallstackLibrary
-[2]: https://www.github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp#class-callstack
+[2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp#class-callstack
 [3]: #lcs_noexcept
 [4]: #class-exception-public-stdexception
 [5]: #lcs_override

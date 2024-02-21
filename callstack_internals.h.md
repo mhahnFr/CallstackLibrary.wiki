@@ -9,7 +9,8 @@ Defaults to `true`.
 ### `void callstack_clearCaches(void)`
 Clears the caches created by this library.
 
-Only needs to be called when [`callstack_autoClearCaches`][3] is set to `false`.
+> [!NOTE]
+> Only needs to be called when [`callstack_autoClearCaches`][3] is set to `false`.
 
 [1]: https://github.com/mhahnFr/CallstackLibrary
 [2]: #void-callstack_clearcachesvoid

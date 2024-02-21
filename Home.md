@@ -16,6 +16,7 @@ Additionally, there is an [exception class capable of printing its construction 
 - The callstack structure can also be placed anywhere and filled using the functions [`callstack_emplace()`][4] and
 [`callstack_emplaceWithBacktrace()`][5].
 
+> [!TIP]
 > **Example**:
 > ```C
 > #include <stdio.h> // For printf(...)
@@ -47,6 +48,7 @@ The move semantic is also supported by the wrapper if compiled using a compiler 
 In order to get demangled C++ function names, the library needs to be compiled with the **C++** exclusive functions
 enabled, [see below][8].
 
+> [!TIP]
 > **Example**:
 > ```C++
 > #include <iostream>
