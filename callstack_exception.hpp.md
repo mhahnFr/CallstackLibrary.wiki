@@ -44,7 +44,7 @@ Trivial move constructor.
 Only available if a compiler supporting C++11 is used.
 
 ### Destructor
-`virtual ~exception()` [`LCS_NOEXCEPT`][3]
+#### `virtual ~exception()` [`LCS_NOEXCEPT`][3]
 Trivial virtual destructor.
 
 ### Methods
