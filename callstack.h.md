@@ -13,8 +13,14 @@ The translation status to be human-readable.
 #### `size_t` `frameCount`
 The amount of available translated callstack frames.
 
+> [!NOTE]
+> Added in version **1.1**.
+
 #### [`struct callstack_frame *`][3] `frames`
 An array of translated [callstack frames][3].
+
+> [!NOTE]
+> Added in version **1.1**.
 
 #### `size_t` `backtraceSize`
 The amount of traced callstack frames.
@@ -53,6 +59,11 @@ Copies the given callstack. The given callstack is destroyed before the contents
 
 ### [`struct callstack_frame *`][3] `callstack_toArray(`[`struct callstack *`][6]`)`
 Translates the given callstack and returns an array of the translated frames.
+
+> [!NOTE]
+> Since version **1.1** a callstack frame array is returned.
+> 
+> Previously a string array was returned.
 
 Returns `NULL` if an error happens.
 

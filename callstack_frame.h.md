@@ -3,6 +3,9 @@ In this header the callstack frame object is defined.
 ### `struct callstack_frame`
 This structure represents a translated callstack frame.
 
+> [!NOTE]
+> Added in version **1.1**.
+
 #### [`optional_Dl_info_t`][1] `info`
 The info of the dynamic loader if it is available.
 
@@ -40,26 +43,50 @@ The source line column number if it could be deducted.
 ### `void callstack_frame_create(`[`struct callstack_frame*`][7] `self)`
 Initializes the given callstack frame.
 
+> [!NOTE]
+> Added in version **1.1**.
+
 ### [`struct callstack_frame*`][7] `callstack_frame_new(void)`
 Allocates and initializes a new instance of a callstack frame object.
+
+> [!NOTE]
+> Added in version **1.1**.
 
 ### [`struct callstack_frame*`][7] `callstack_frame_copy(`[`struct callstack_frame*`][7]`)`
 Allocates a new callstack frame object and deeply copies the given callstack frame object.
 
+> [!NOTE]
+> Added in version **1.1**.
+
 ### `void callstack_frame_copyHere(`[`struct callstack_frame*`][7] `destination,` [`const struct callstack_frame*`][7] `source)`
 Copies the given callstack frame object into the given destination.
+
+> [!NOTE]
+> Added in version **1.1**.
 
 ### `char* callstack_frame_getShortestName(`[`const struct callstack_frame*`][7] `self)`
 Returns the shortest binary file name available in the given callstack frame object.
 
+> [!NOTE]
+> Added in version **1.1**.
+
 ### `char* callstack_frame_getShortestSourceFile(`[`const struct callstack_frame*`][7] `self)`
 Returns the shortest source file name available in the given callstack frame object.
+
+> [!NOTE]
+> Added in version **1.1**.
 
 ### `void callstack_frame_destroy(`[`struct callstack_frame*`][7] `self)`
 Destructs the given callstack frame object.
 
+> [!NOTE]
+> Added in version **1.1**.
+
 ### `void callstack_frame_delete(`[`struct callstack_frame*`][7] `self)`
 Destructs and de-allocates the given callstack frame object.
+
+> [!NOTE]
+> Added in version **1.1**.
 
 [1]: https://github.com/mhahnFr/CallstackLibrary/wiki/Additional-headers#optional_dl_infoh
 [2]: #char-binaryfile

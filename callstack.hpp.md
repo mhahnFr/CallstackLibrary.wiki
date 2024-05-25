@@ -66,6 +66,18 @@ Implicit casting operator. Returns a pointer to the underlying [`struct callstac
 #### `operator` [`const struct_callstack*`][3]`() const`
 Implicit casting operator. Returns a pointer to the underlying [`struct callstack`][1].
 
+#### [`struct_callstack*`][3] `operator->()`
+Dereferencing operator. Returns a pointer to the underlying [`struct callstack`][1].
+
+> [!NOTE]
+> Added in version **1.1**.
+
+#### [`const struct_callstack*`][3] `operator->() const`
+Dereferencing operator. Returns a pointer to the underlying [`struct callstack`][1].
+
+> [!NOTE]
+> Added in version **1.1**.
+
 ### Methods
 
 #### `void error()`
