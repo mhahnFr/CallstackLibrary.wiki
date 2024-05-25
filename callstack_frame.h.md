@@ -32,6 +32,16 @@ The relative path of [the name of the source file][4].
 Only available if **C++** exclusive functions are enables while compiling the library, see [here][3] for more
 information.
 
+#### `bool sourceFileOutdated`
+Indicates whether the found source file has been modified since it contributed to this callstack frame.
+
+A value of `false` indicates either that no modification has happened or that the modification information was
+not available.  
+A value of `true` indicates a modification has definitively happened.
+
+> [!NOTE]
+> Added in version **1.2**.
+
 #### `unsigned long sourceLine`
 The line number in the source file this frame is mapped to.
 
@@ -70,11 +80,27 @@ Returns the shortest binary file name available in the given callstack frame obj
 > [!NOTE]
 > Added in version **1.1**.
 
+### `char* callstack_frame_getShortestNameOr(`[`const struct callstack_frame*`][7] `self)`
+Returns the shortest binary file name of the given callstack frame object.
+
+If the given callstack frame object does not have a binary file name the given fallback is returned.
+
+> [!NOTE]
+> Added in version **1.2**.
+
 ### `char* callstack_frame_getShortestSourceFile(`[`const struct callstack_frame*`][7] `self)`
 Returns the shortest source file name available in the given callstack frame object.
 
 > [!NOTE]
 > Added in version **1.1**.
+
+### `char* callstack_frame_getShortestSourceFileOr(`[`const struct callstack_frame*`][7] `self)`
+Returns the shortest source file name available in the given callstack frame object.
+
+If the given callstack frame object does not have a source file name the given fallback is returned.
+
+> [!NOTE]
+> Added in version **1.2**.
 
 ### `void callstack_frame_destroy(`[`struct callstack_frame*`][7] `self)`
 Destructs the given callstack frame object.
