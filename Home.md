@@ -95,11 +95,14 @@ int main() {
     }
 }
 ```
-Compiled and linked on macOS using `cc -g main.cpp -I<path/to/library>/include -L<path/to/library> -lcallstack` and after
+Compiled and linked on macOS using `c++ -g main.cpp -I<path/to/library>/include -L<path/to/library> -lcallstack` and after
 [enabling **C++** functions][8] of the library creates the following output:
 ```
 lcs::exception: "Callstack exception with a message", stacktrace:
-At: (a.out) lcs::exception::exception(char const*, bool) (include/callstack_exception.hpp:123)
+At: (a.out) lcs::callstack::callstack(bool) (include/callstack.hpp:81)
+in: (a.out) lcs::callstack::callstack(bool) (include/callstack.hpp:79)
+in: (a.out) lcs::exception::exception(char const*, bool) (include/callstack_exception.hpp:126)
+in: (a.out) lcs::exception::exception(char const*, bool) (include/callstack_exception.hpp:127)
 in: (a.out) bar() (main.cpp:8)
 in: (a.out) foo() (main.cpp:11)
 in: (a.out) main (main.cpp:15)
@@ -132,16 +135,19 @@ int main() {
     }
 }
 ```
-Compiled and linked on macOS using `c++ -g main.cpp -I<path/to/library>/include -L<path/to/library> -lcallstack` and after
+Compiled and linked on Debian using `g++ -g main.cpp -I<path/to/library>/include -L<path/to/library> -lcallstack` and after
 [enabling **C++** functions][8] of the library creates the following output:
 ```
 CustomStacktraceException, stacktrace:
-At: (a.out) CustomStacktraceException::CustomStacktraceException() (main.cpp:7)
+At: (a.out) lcs::callstack::callstack(bool) (include/callstack.hpp:81)
+in: (a.out) lcs::exception::exception(bool) (include/callstack_exception.hpp:116)
 in: (a.out) CustomStacktraceException::CustomStacktraceException() (main.cpp:7)
 in: (a.out) foo() (main.cpp:10)
 in: (a.out) bar() (main.cpp:13)
 in: (a.out) main (main.cpp:17)
-in: (/usr/lib/dyld) start + 1903
+in: (/usr/lib/x86_64-linux-gnu/libc.so.6) << Unknown >>
+in: (/usr/lib/x86_64-linux-gnu/libc.so.6) __libc_start_main + 133
+in: (a.out) _start + 33
 ```
 
 ### Enabling additional C++ exclusive functions
