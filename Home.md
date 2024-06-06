@@ -30,8 +30,8 @@ Additionally, there is an [exception class capable of printing its construction 
 >     printf("The current callstack:\n");
 >     for (size_t i = 0; i < callstack_getFrameCount(callstack); ++i) {
 >         printf("In: (%s) %s (%s:%ld)\n", callstack_frame_getShortestName(&frames[i]), 
->                                          frames[i].function,
->                                          frame[i].sourceFile == NULL ? "???" : callstack_frame_getShortestSourceFile(&frames[i]),
+>                                          frames[i].function == NULL ? "???" : frames[i].function,
+>                                          callstack_frame_getShortestSourceFileOr(&frames[i], "???"),
 >                                          frames[i].sourceLine);
 >     }
 >     
@@ -62,8 +62,8 @@ enabled, [see below][8].
 >     std::cout << "The current callstack:" << std::endl;
 >     for (size_t i = 0; i < callstack_getFrameCount(callstack); ++i) {
 >         std::cout << "In: (" << callstack_frame_getShortestName(&frames[i])
->                   << ") "    << frames[i].function
->                   << " ("    << (frames[i].sourceFile == NULL ? "???" : callstack_frame_getShortestSourceFile(&frames[i]))
+>                   << ") "    << (frames[i].function == NULL ? "???" : frames[i].function)
+>                   << " ("    << callstack_frame_getShortestSourceFileOr(&frames[i], "???")
 >                   << ":"     << frames[i].sourceLine
 >                   << ")"     << std::endl;
 >     }
