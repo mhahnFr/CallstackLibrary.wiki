@@ -12,7 +12,7 @@ Additionally, there is an [exception class capable of printing its construction 
 
 ## How to use
 - Using the function [`callstack_new()`][2] a callstack can be generated.
-- The getter functions [`callstack_toArray()`][3] provides simple access to the translated callstack.
+- The getter function [`callstack_toArray()`][3] provides simple access to the translated callstack.
 - The callstack structure can also be placed anywhere and filled using the functions [`callstack_emplace()`][4] and
 [`callstack_emplaceWithBacktrace()`][5].
 
