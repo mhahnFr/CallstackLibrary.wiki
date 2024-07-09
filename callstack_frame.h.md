@@ -6,9 +6,6 @@ This structure represents a translated callstack frame.
 > [!NOTE]
 > Added in version **1.1**.
 
-#### [`optional_Dl_info_t`][1] `info`
-The info of the dynamic loader if it is available.
-
 #### `char* binaryFile`
 The name of the binary file this frame originates from.
 
@@ -42,13 +39,27 @@ A value of `true` indicates a modification has definitively happened.
 > [!NOTE]
 > Added in version **1.2**.
 
+#### `bool binaryFileIsSelf`
+Indicates whether the binary file this frame is in is the CallstackLibrary itself.
+
+A value of `false` indicates either that the frame is not in the CallstackLibrary or that the origin is unknown.  
+A value of `true` indicates that the frame is definitively inside the CallstackLibrary.
+
+> [!NOTE]
+> Added in version **1.3**.
+
 #### `unsigned long sourceLine`
 The line number in the source file this frame is mapped to.
 
 Only relevant in conjunction with [`sourceFile`][4].
 
-#### [`optional_ulong_t`][6] `sourceLineColumn`
-The source line column number if it could be deducted.
+#### `unsigned long sourceLineColumn`
+The source line column number.
+
+A value of `0` indicates that the value is unknown.
+
+> [!NOTE]
+> Since version **1.3**, the field's type is `unsigned long`.
 
 ### `void callstack_frame_create(`[`struct callstack_frame*`][7] `self)`
 Initializes the given callstack frame.
@@ -114,9 +125,7 @@ Destructs and de-allocates the given callstack frame object.
 > [!NOTE]
 > Added in version **1.1**.
 
-[1]: https://github.com/mhahnFr/CallstackLibrary/wiki/Additional-headers#optional_dl_infoh
 [2]: #char-binaryfile
 [3]: https://github.com/mhahnFr/CallstackLibrary/wiki/Home#enabling-additional-c-exclusive-functions
 [4]: #char-sourcefile
-[6]: https://github.com/mhahnFr/CallstackLibrary/wiki/Additional-headers#optional_ulongh
 [7]: #struct-callstack_frame
