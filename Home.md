@@ -105,7 +105,7 @@ in: (a.out) lcs::exception::exception(char const*, bool) (include/callstack_exce
 in: (a.out) bar() (main.cpp:8)
 in: (a.out) foo() (main.cpp:11)
 in: (a.out) main (main.cpp:15)
-in: (/usr/lib/dyld) start + 1903
+in: (/usr/lib/dyld) start + 1942
 ```
 
 #### Extending the callstack exception
