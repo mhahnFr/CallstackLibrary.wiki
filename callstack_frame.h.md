@@ -46,7 +46,7 @@ A value of `false` indicates either that the frame is not in the CallstackLibrar
 A value of `true` indicates that the frame is definitively inside the CallstackLibrary.
 
 > [!NOTE]
-> Added in version **1.3**.
+> Added in version **2.0**.
 
 #### `unsigned long sourceLine`
 The line number in the source file this frame is mapped to.
@@ -59,7 +59,7 @@ The source line column number.
 A value of `0` indicates that the value is unknown.
 
 > [!NOTE]
-> Since version **1.3**, the field's type is `unsigned long`.
+> Since version **2.0**, the field's type is `unsigned long`.
 
 ### `void callstack_frame_create(`[`struct callstack_frame*`][7] `self)`
 Initializes the given callstack frame.
