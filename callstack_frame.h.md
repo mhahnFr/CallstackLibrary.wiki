@@ -91,7 +91,7 @@ Returns the shortest binary file name available in the given callstack frame obj
 > [!NOTE]
 > Added in version **1.1**.
 
-### `char* callstack_frame_getShortestNameOr(`[`const struct callstack_frame*`][7] `self)`
+### `const char* callstack_frame_getShortestNameOr(`[`const struct callstack_frame*`][7] `self, const char* fallback)`
 Returns the shortest binary file name of the given callstack frame object.
 
 If the given callstack frame object does not have a binary file name the given fallback is returned.
@@ -105,7 +105,7 @@ Returns the shortest source file name available in the given callstack frame obj
 > [!NOTE]
 > Added in version **1.1**.
 
-### `char* callstack_frame_getShortestSourceFileOr(`[`const struct callstack_frame*`][7] `self)`
+### `const char* callstack_frame_getShortestSourceFileOr(`[`const struct callstack_frame*`][7] `self, const char* fallback)`
 Returns the shortest source file name available in the given callstack frame object.
 
 If the given callstack frame object does not have a source file name the given fallback is returned.
