@@ -1,8 +1,6 @@
 This header contains helper definitions used across the public headers of the CallstackLibrary.
 
-This header has been added after version **2.0.2**.
-
-[//]: # (TODO: Define the version when they are officially added.)
+This header has been added with version **2.1**.
 
 # Definitions
 ### `LCS_NOEXCEPT`

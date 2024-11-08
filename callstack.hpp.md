@@ -84,6 +84,12 @@ Dereferencing operator. Returns a pointer to the underlying [`struct callstack`]
 Private helper function used to throw either a `system_error` if compiled using C++11
 or newer or to throw a `runtime_error` otherwise.
 
+#### [`callstack&`][4] `translate(bool onlyBinaries = true)`
+*Description coming soon!*
+
+> [!NOTE]
+> Added in version **2.1**.
+
 [1]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack
 [2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h
 [3]: #typedef-callstack1-struct_callstack
