@@ -84,8 +84,25 @@ Dereferencing operator. Returns a pointer to the underlying [`struct callstack`]
 Private helper function used to throw either a `system_error` if compiled using C++11
 or newer or to throw a `runtime_error` otherwise.
 
-#### [`callstack&`][4] `translate(bool onlyBinaries = true)`
-*Description coming soon!*
+#### [`callstack&`][4] `translate(bool onlyBinaries = false)`
+Translates the callstack object.  
+If desired, only the runtime image names are deducted.
+
+Throws an exception if the translation failed.
+
+> [!NOTE]
+> Added in version **2.1**.
+
+#### [`const callstack_frame*`][5] `begin()`
+Returns a pointer to the first callstack frame in the translated callstack frame array.  
+This pointer can be used as begin iterator.
+
+> [!NOTE]
+> Added in version **2.1**.
+
+#### [`const callstack_frame*`][5] `end()`
+Returns a pointer past the last callstack frame in the translated callstack frame array.  
+This pointer can be used as (past the) end iterator.
 
 > [!NOTE]
 > Added in version **2.1**.
@@ -94,3 +111,4 @@ or newer or to throw a `runtime_error` otherwise.
 [2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h
 [3]: #typedef-callstack1-struct_callstack
 [4]: #class-callstack
+[5]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_frame.h
