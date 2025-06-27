@@ -9,6 +9,10 @@ There is also a [wrapper class][7] for simplified usage of this library in C++ c
 
 Additionally, there is an [exception class capable of printing its construction stacktrace][6].
 
+Adding to this, global and thread-local memory regions can be examined using the [regions API][9].
+
+Functions can be loaded using the [function information API][10].
+
 ## How to use
 - Using the function [`callstack_new()`][2] a callstack can be generated.
 - The getter function [`callstack_toArray()`][3] provides simple access to the translated callstack.
@@ -167,3 +171,5 @@ to be linked against the C++ standard library of your compiler (this is usually 
 [6]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_exception.hpp
 [7]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp#class-callstack
 [8]: #enabling-additional-c-exclusive-functions
+[9]: regions.h.md
+[10]: 
