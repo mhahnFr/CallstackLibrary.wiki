@@ -23,7 +23,7 @@ A private variable containing the underlying [`struct callstack`][1].
 
 ### Constructors
 
-#### `callstack::callstack(bool emplace = true)`
+#### `callstack::callstack(const bool emplace = true)`
 The default constructor. Creates a new backtrace unless `emplace` is set to `false`.
 In either case, the underlying [`struct callstack`][1] is properly initialized.  
 If the backtrace could not be created a `runtime_error` or a `system_error` if compiled using C++11 or newer is thrown.
@@ -33,7 +33,7 @@ Initializes the underlying [`struct callstack`][1] creating a backtrace of the c
 ignoring all frames after the given address.  
 If the backtrace could not be created a `runtime_error` or a `system_error` if compiled using C++11 or newer is thrown.
 
-#### `callstack::callstack(void** trace, int length)`
+#### `callstack::callstack(void** trace, const int length)`
 Constructs the underlying [`struct callstack`][1] using the given trace.  
 If the length of the trace is smaller than `0` a `runtime_error` or a `system_error` if compiled using C++11 or newer
 is thrown.
@@ -84,7 +84,7 @@ Dereferencing operator. Returns a pointer to the underlying [`struct callstack`]
 Private helper function used to throw either a `system_error` if compiled using C++11
 or newer or to throw a `runtime_error` otherwise.
 
-#### [`callstack&`][4] `translate(bool onlyBinaries = false)`
+#### [`callstack&`][4] `translate(const bool onlyBinaries = false)`
 Translates the callstack object.  
 If desired, only the runtime image names are deducted.
 

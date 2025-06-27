@@ -1,4 +1,4 @@
-Copyright (C)  2022, 2024  [mhahnFr][1].
+Copyright (C)  2022, 2024 - 2025  [mhahnFr][1].
 
 Permission is granted to copy, distribute and/or modify this document
 under the terms of the GNU Free Documentation License, Version 1.3

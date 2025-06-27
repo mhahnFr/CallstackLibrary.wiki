@@ -34,11 +34,11 @@ Trivial move constructor.
 Only available if a compiler supporting C++11 is used.
 
 ### Destructor
-#### `virtual ~exception()` [`LCS_NOEXCEPT`][3]
+#### `~exception()` [`LCS_NOEXCEPT`][3] [`LCS_OVERRIDE`][5]
 Trivial virtual destructor.
 
 ### Methods
-#### `virtual const char* what() const` [`LCS_NOEXCEPT`][3] [`LCS_OVERRIDE`][5]
+#### `const char* what() const` [`LCS_NOEXCEPT`][3] [`LCS_OVERRIDE`][5]
 Returns the exception message.
 
 If [`shouldPrintStacktrace`][6] is set to `true` the stacktrace of the construction of this exception object is appended 
