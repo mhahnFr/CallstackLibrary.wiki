@@ -171,5 +171,5 @@ to be linked against the C++ standard library of your compiler (this is usually 
 [6]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_exception.hpp
 [7]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp#class-callstack
 [8]: #enabling-additional-c-exclusive-functions
-[9]: regions.h.md
-[10]: 
+[9]: regions.h
+[10]: functionInfo.h
