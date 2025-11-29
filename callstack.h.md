@@ -57,6 +57,25 @@ If the given trace's length is smaller than `0` `false` is returned and the give
 ### `void` `callstack_copy(`[`struct callstack *`][6]`, `[`const struct callstack *`][6]`)`
 Copies the given callstack. The given callstack is destroyed before the contents of the other one copied.
 
+### `bool` `callstack_relativize(`[`struct callstack*`][6]`, const char**)`
+Relativizes the given callstack object.  
+Upon successful return of the function, the addresses within the callstack object have become offsets into the runtime
+image they belong to. The names of these runtime images are stored within the given string array. This string array
+therefor should be capable to hold at least the same amount of strings as the amount of entries within the given
+callstack object.
+
+> [!NOTE]
+> Added in version **2.3**.
+
+### [`struct callstack_frame *`][3] `callstack_translateRelative(`[`struct callstack *`][6]`, const char**)`
+Translates the given relativized callstack object using the provided array of binary file names.  
+The given string array must hold at least the same amount of binary file names as the amount of entries within the given
+callstack object.  
+Returns an array of the translated callstack frames.
+
+> [!NOTE]
+> Added in version **2.3**.
+
 ### [`struct callstack_frame *`][3] `callstack_toArray(`[`struct callstack *`][6]`)`
 Translates the given callstack and returns an array of the translated frames.
 
