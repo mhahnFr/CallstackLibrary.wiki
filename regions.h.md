@@ -65,7 +65,7 @@ Destroys the given region information structures array.
 > [!NOTE]
 > Added in version **2.2**.
 
-[1]: #void-regions_destroyinfoconst-struct-regioninfo-info
-[2]: callstack_internals.h#extern-bool-callstack_autoclearcaches
+[1]: #void-regions_destroyinfoconst-struct-regioninfo4-info
+[2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_internals.h#extern-bool-callstack_autoclearcaches
 [3]: #struct-region
 [4]: #struct-regioninfo

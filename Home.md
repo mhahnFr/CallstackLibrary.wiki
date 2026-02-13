@@ -168,7 +168,7 @@ to be linked against the C++ standard library of your compiler (this is usually 
 [3]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack_frame-3-callstack_toarraystruct-callstack-6
 [4]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#bool-callstack_emplacestruct-callstack-6
 [5]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#bool-callstack_emplacewithbacktracestruct-callstack-6-void--int
-[6]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_exception.hpp
+[6]: callstack_exception.hpp
 [7]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.hpp#class-callstack
 [8]: #enabling-additional-c-exclusive-functions
 [9]: regions.h

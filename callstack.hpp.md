@@ -108,7 +108,7 @@ This pointer can be used as (past the) end iterator.
 > Added in version **2.1**.
 
 [1]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#struct-callstack
-[2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h
+[2]: callstack.h
 [3]: #typedef-callstack1-struct_callstack
 [4]: #class-callstack
-[5]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_frame.h
+[5]: callstack_frame.h
