@@ -3,6 +3,24 @@ In this header the general access to the library can be found.
 The wrapper class declared in [`callstack.hpp`][1] is automatically included by this header when compiled using a 
 C++ compiler.
 
+### `CALLSTACK_BACKTRACE_SIZE`
+The amount of frames to be stored within a callstack object.
+
+### `enum callstack_type`
+This enumeration contains all possible statuses of the callstack objects.
+
+#### `TRANSLATED`
+Indicates that the callstack object has been translated to be available in human-readable form.
+
+> [!NOTE]
+> Added in version **1.1**.
+
+#### `FAILED`
+Indicates that an error happened during the translation of the callstack object.
+
+#### `NONE`
+Indicates that the callstack is not translated into a human-readable form.
+
 ### `struct callstack`
 The structure of a callstack. It consists of the translation status, the backtrace and the
 translated callstack frames.
@@ -27,6 +45,12 @@ The amount of traced callstack frames.
 
 #### `void *` `backtrace[`[`CALLSTACK_BACKTRACE_SIZE`][4]`]`
 The actual backtrace. Can contain as much as [`CALLSTACK_BACKTRACE_SIZE`][4] frames at maximum.
+
+### `CALLSTACK_INITIALIZER`
+The initialization macro for the [`struct callstack`][6].
+
+> [!NOTE]
+> Added in version **2.3**.
 
 ### [`struct callstack *`][6] `callstack_new(void)`
 Creates a callstack of the calling function. The backtrace of the calling function is created.
@@ -96,7 +120,8 @@ Returns `NULL` if an error happens.
 Returns the number of frames stored in the given callstack.
 
 ### [`enum callstack_type`][2] `callstack_getType(`[`struct callstack *`][6]`)`
-Returns the type of the given callstack. See [callstack_type.h][8] for more information about the possible values.
+Returns the type of the given callstack. See the [`enum callstack_type`][2] for more information about the possible
+values.
 
 ### `bool` `callstack_isTranslated(`[`struct callstack *`][6]`)`
 Returns whether the given callstack is already translated.
@@ -107,11 +132,10 @@ Destroys the contents of the given callstack object.
 ### `void` `callstack_delete(`[`struct callstack *`][6]`)`
 Destroys and deallocates the given callstack object.
 
-[2]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_type.h#enum-callstack_type
 [1]: callstack.hpp
+[2]: #enum-callstack_type
 [3]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_frame.h#struct-callstack_frame
-[4]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_defs.h#CALLSTACK_BACKTRACE_SIZE
+[4]: #callstack_backtrace_size
 [5]: #void-callstack_deletestruct-callstack-6
 [6]: #struct-callstack
 [7]: #void-callstack_destroystruct-callstack-6
-[8]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack_type.h
