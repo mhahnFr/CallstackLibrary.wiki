@@ -93,6 +93,32 @@ Throws an exception if the translation failed.
 > [!NOTE]
 > Added in version **2.1**.
 
+#### `void relativize(const char* binaryNames[`[`CALLSTACK_BACKTRACE_SIZE`][7]`])`
+Relativizes the callstack object. For each frame, the name of the binary file is placed into the given array, and the
+address of the callstack frame is relative to its binary file.  
+This operation can be undone by using the method [`absolutize()`][6].
+
+> [!NOTE]
+> Added in version **2.3**.
+
+#### `std::array<const char*, `[`CALLSTACK_BACKTRACE_SIZE`][7]`> relativize()`
+Relativizes the callstack object. For each frame, the name of the binary file is placed into an array, which is
+then returned. Afterward, the address of each callstack frame is relative to its binary file.  
+This operation can be undone by using the method [`absolutize()`][6].
+
+This method is only available when using a compiler compatible with C++11 or newer.
+
+> [!NOTE]
+> Added in version **2.3**.
+
+#### [`callstack_frame*`][5] `absolutize(const char** binaryNames)`
+Absolutizes and translates the callstack object. Each frame is absolutized by using the indicated binary file name. The
+given array of binary file names must at least contain as much file names as callstack frames of the callstack object.  
+The translated callstack frame array is returned.
+
+> [!NOTE]
+> Added in version **2.3**.
+
 #### [`const callstack_frame*`][5] `begin()`
 Returns a pointer to the first callstack frame in the translated callstack frame array.  
 This pointer can be used as begin iterator.
@@ -112,3 +138,5 @@ This pointer can be used as (past the) end iterator.
 [3]: #typedef-callstack1-struct_callstack
 [4]: #class-callstack
 [5]: callstack_frame.h
+[6]: #callstack_frame5-absolutizeconst-char-binarynames
+[7]: https://github.com/mhahnFr/CallstackLibrary/wiki/callstack.h#callstack_backtrace_size
