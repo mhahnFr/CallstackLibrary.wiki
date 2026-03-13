@@ -3,13 +3,15 @@ This header defines the functionality to query the debug information of other sy
 ### `SymbolInfo`
 The data structure used to carry the deducted information of a symbol.
 
-Currently, the [`struct callstack_frame`][1] is used, therefore, in order to access the data, its header must be included.
+Currently, the [`struct callstack_frame`][1] is used, therefore, in order to access the data, its header must be
+included.
 
 > [!NOTE]
 > Added in version **2.3**.
 
 ### `bool symbols_getInfo(const void* address,` [`SymbolInfo`][2]`* info)`
-Attempts to deduct the debug information for the symbol that includes the given address. Fills the given [`SymbolInfo`][2] data structure with the deducted information, it must not be `NULL`.  
+Attempts to deduct the debug information for the symbol that includes the given address. Fills the given
+[`SymbolInfo`][2] data structure with the deducted information, it must not be `NULL`.  
 Returns whether some debug information could be deducted.
 
 > [!NOTE]
