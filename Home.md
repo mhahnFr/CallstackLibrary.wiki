@@ -13,6 +13,8 @@ Adding to this, global and thread-local memory regions can be examined using the
 
 Functions can be loaded using the [function information API][10].
 
+Since version **2.3**, information about other [symbols present in loaded runtime images][11] can be queried, too.
+
 ## How to use
 - Using the function [`callstack_new()`][2] a callstack can be generated.
 - The getter function [`callstack_toArray()`][3] provides simple access to the translated callstack.
@@ -173,3 +175,4 @@ to be linked against the C++ standard library of your compiler (this is usually 
 [8]: #enabling-additional-c-exclusive-functions
 [9]: regions.h
 [10]: functionInfo.h
+[11]: symbolInfo.h
