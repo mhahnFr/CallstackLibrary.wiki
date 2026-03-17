@@ -61,11 +61,25 @@ A value of `0` indicates that the value is unknown.
 > [!NOTE]
 > Since version **2.0**, the field's type is `unsigned long`.
 
-### `void callstack_frame_create(`[`struct callstack_frame*`][7] `self)`
+### `callstack_frame_initializer`
+A macro defining the initializing expression for a callstack frame object.
+
+Prefer using this macro over the usage of the macro [`callstack_frame_create(self)`][1].
+
+> [!NOTE]
+> Added in version **2.3**.
+
+### `callstack_frame_create(self)`
 Initializes the given callstack frame.
+
+Since version **2.3**, this function has been replaced by a macro. Prefer using the new macro
+[`callstack_frame_initializer`][5] to this macro.
 
 > [!NOTE]
 > Added in version **1.1**.
+
+> [!WARNING]
+> Deprecated since version **2.3**.
 
 ### [`struct callstack_frame*`][7] `callstack_frame_new(void)`
 Allocates and initializes a new instance of a callstack frame object.
@@ -125,7 +139,9 @@ Destructs and de-allocates the given callstack frame object.
 > [!NOTE]
 > Added in version **1.1**.
 
+[1]: #callstack_frame_createself
 [2]: #char-binaryfile
 [3]: https://github.com/mhahnFr/CallstackLibrary/wiki/Home#enabling-additional-c-exclusive-functions
 [4]: #char-sourcefile
+[5]: #callstack_frame_initializer
 [7]: #struct-callstack_frame
